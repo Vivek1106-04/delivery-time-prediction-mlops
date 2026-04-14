@@ -487,32 +487,3 @@ This uses [`prefect_deploy_prepare.py`](src/prefect_deploy_prepare.py) to regist
 ![Prefect Dashboard](img/prefect_dashboard.png)
 
 ![Prefect Deployment](img/prefect_deployment.png)
-
-### Current TODO list
-In no particular order, here is the non-exhaustive list of known wanted features :
-- [ ] Prefect-based orchestration full pipeline with Prometheus
-- [x] Prometheus monitoring (basic integration done)
- 
-
-### Rules
-- Commit messages must start with one of:
-  `Feature:, Fix:, Refactor:, Docs:, Test:, Chore:, Style:, Perf:, Revert:, WIP:`
-- Install the local commit-msg hook:
-  ```bash
-    make setup-commit-hook
-  ```
-- Do not add heavy dependencies without a reason. Prefer small, standard tools.
-- Keep configs in `src/config.yml`, avoid hardcoded paths in code.
-
-### Coding hints
-
-- Change features & cleaning in `src/prepare_data.py`
-- Switch/tune model in `hyperopt_params_search.py` and `register_model.py`
-- Serving logic lives in `src/main.py` (FastAPI).
-- Batch & monitoring metrics: `batch_prediction_backfill.py`
-- Track experiments and artifacts with MLflow (UI at :5000)
-- Use deterministic installs in images via **uv** (already configured in Dockerfiles)
-
-</details>
-
-
